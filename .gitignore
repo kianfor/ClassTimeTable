@@ -1,0 +1,19 @@
+# 下载的 Android SDK(体积大,可用 setup_sdk.py 重新获取)
+sdk/
+
+# 构建中间产物与签名密钥(切勿提交密钥)
+build/
+
+# 构建出的 APK(请通过 GitHub Releases 分发,不放源码仓库)
+dist/
+
+# 个人课表数据(仅模板入库)
+课表.csv
+
+# 操作系统 / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.iml
