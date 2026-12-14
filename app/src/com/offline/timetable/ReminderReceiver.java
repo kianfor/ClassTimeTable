@@ -8,7 +8,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/** 接收课前15分钟闹钟 / 开机广播,弹出通知并滚动补排后续闹钟。 */
+/** 接收课前 N 分钟闹钟 / 开机广播,弹出通知并滚动补排后续闹钟。 */
 public class ReminderReceiver extends BroadcastReceiver {
     public static final String CHANNEL = "class_reminder";
 
@@ -29,10 +29,12 @@ public class ReminderReceiver extends BroadcastReceiver {
         if (name == null) name = "课程";
         if (time == null) time = "";
         if (when == null) when = time;
+        int remindMin = intent.getIntExtra("remindMin", Prefs.getRemindMin(c));
+        if (remindMin < 1) remindMin = Prefs.getRemindMin(c);
 
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         NotificationChannel ch = new NotificationChannel(CHANNEL, "上课提醒", NotificationManager.IMPORTANCE_HIGH);
-        ch.setDescription("每节课上课前15分钟提醒");
+        ch.setDescription("每节课上课前定时提醒(提前分钟数可自定义)");
         nm.createNotificationChannel(ch);
 
         Intent open = new Intent(c, MainActivity.class);
@@ -44,9 +46,9 @@ public class ReminderReceiver extends BroadcastReceiver {
         Notification n = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setContentTitle("上课提醒:" + name)
-                .setContentText("15分钟后上课 · " + when + where)
+                .setContentText(remindMin + "分钟后上课 · " + when + where)
                 .setStyle(new Notification.BigTextStyle().bigText(
-                        name + "\n" + when + " 上课" + where + "\n还有15分钟开始上课,请做好准备"))
+                        name + "\n" + when + " 上课" + where + "\n还有" + remindMin + "分钟开始上课,请做好准备"))
                 .setContentIntent(tap)
                 .setAutoCancel(true)
                 .build();

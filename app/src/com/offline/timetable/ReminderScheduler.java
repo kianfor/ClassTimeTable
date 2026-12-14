@@ -23,13 +23,14 @@ public class ReminderScheduler {
     private static final int WINDOW_DAYS = 8;
     private static final int REMIND_BEFORE_MIN = 15;
 
-    private static PendingIntent pi(Context c, int requestCode, Course k, String when) {
+    private static PendingIntent pi(Context c, int requestCode, Course k, String when, int remindMin) {
         Intent i = new Intent(c, ReminderReceiver.class);
         i.setAction(ACTION_REMIND);
         i.putExtra("name", k.name);
         i.putExtra("location", k.location);
         i.putExtra("time", k.timeText());
         i.putExtra("when", when);
+        i.putExtra("remindMin", remindMin);
         return PendingIntent.getBroadcast(c, requestCode, i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
@@ -80,7 +81,7 @@ public class ReminderScheduler {
 
                 int code = (int) (k.id * 10 + off);
                 String when = (off == 0 ? "今天 " : off == 1 ? "明天 " : "") + k.timeText();
-                PendingIntent p = pi(app, code, k, when);
+                PendingIntent p = pi(app, code, k, when, remindBefore);
                 if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, p);
                 else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, p);
                 records.add(code + "|" + trigger);

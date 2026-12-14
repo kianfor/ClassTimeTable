@@ -26,7 +26,7 @@ Write-Host '== 2/6 aapt2 link + R.java =='
 & "$bt\aapt2.exe" link -o "$build\base.apk" -I $jar `
     --manifest "$app\AndroidManifest.xml" --java "$build\gen" `
     --min-sdk-version 26 --target-sdk-version 34 `
-    --version-code 2 --version-name 1.1 --auto-add-overlay "$build\res.zip"
+    --version-code 3 --version-name 1.1.1 --auto-add-overlay "$build\res.zip"
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 
 Write-Host '== 3/6 javac =='
